@@ -1,14 +1,12 @@
 package gm.Automotive.Paint.Shop.domain.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.UUID;
 
 @Getter
 @Setter
+@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class Client {
@@ -17,7 +15,5 @@ public class Client {
     private String name;
     private int phoneNumber;
     private String addres;
-
-
     }
 

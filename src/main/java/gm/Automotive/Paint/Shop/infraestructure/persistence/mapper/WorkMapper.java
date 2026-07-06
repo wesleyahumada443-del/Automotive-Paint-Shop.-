@@ -1,8 +1,10 @@
 package gm.Automotive.Paint.Shop.infraestructure.persistence.mapper;
 
 import gm.Automotive.Paint.Shop.domain.model.Work;
-import gm.Automotive.Paint.Shop.infraestructure.entities.VehicleEntity;
-import gm.Automotive.Paint.Shop.infraestructure.entities.WorkEntity;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.request.WorkRequest;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.response.WorkResponse;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.entities.VehicleEntity;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.entities.WorkEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -39,6 +41,27 @@ public class WorkMapper {
              work1.setVehicle(vehicle);
         }
         return work1;
+    }
+
+    public Work toDomain(WorkRequest workRequest) {
+        return Work.builder()
+                .description(workRequest.getDescription())
+                .date(workRequest.getDate())
+                .price(workRequest.getPrice())
+                .id(workRequest.getIdVehicle())
+                .build();
+    }
+
+    public WorkResponse toResponse(Work work){
+        WorkResponse workResponse = new WorkResponse();
+
+        workResponse.setIdWork(work.getId());
+        workResponse.setDescription(work.getDescription());
+        workResponse.setPrice(work.getPrice());
+        workResponse.setDate(work.getDate());
+        workResponse.setIdVehicle(work.getIdVehicle());
+
+        return workResponse;
     }
 
 

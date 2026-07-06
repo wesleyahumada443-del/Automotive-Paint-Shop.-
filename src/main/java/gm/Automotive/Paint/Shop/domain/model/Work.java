@@ -18,9 +18,4 @@ public class Work {
     private BigDecimal price;
     private LocalDate date;
     private UUID idVehicle;
-
-
-    //public Work(LocalDate date,UUID idVehicle){
-      //  this.date = date;
-    //}
 }

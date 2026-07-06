@@ -4,9 +4,10 @@ import gm.Automotive.Paint.Shop.domain.exceptions.ClientException;
 import gm.Automotive.Paint.Shop.domain.model.Client;
 import gm.Automotive.Paint.Shop.domain.ports.in.ClientUseCaseInPort;
 import gm.Automotive.Paint.Shop.domain.ports.out.ClientRepositoryOutPort;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.request.ClientRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.UUID;
@@ -17,7 +18,7 @@ import java.util.UUID;
  * @author Wesley Ahumada
  */
 
-@Service
+@Component
 @RequiredArgsConstructor
 @Log4j2
 public class ClientUseCase implements ClientUseCaseInPort {
@@ -27,24 +28,24 @@ public class ClientUseCase implements ClientUseCaseInPort {
     @Override
     public Client createClient(Client client) {
         if (client.getName() == null){
-            throw new ClientException("The Name of Client cannot be null");
+            throw new ClientException("The Name of Client cannot be null"); //TODO VALIDAR DESDE EL REQUEST
         }
 
         if(client.getAddres() == null){
             throw new ClientException("The Addres cannot be null");
         }
 
-        if(client.getPhoneNumber()<11){
-            throw  new ClientException("The Phone number must have 10 characters");
+        if(client.getPhoneNumber()<12){
+            throw  new ClientException("The Phone number must have 11 characters"); //TODO VALIDAR
         }
 
-        var client1 = new Client();
+/*        var client1 = new Client();
 
         client1.setAddres(client.getAddres());
         client1.setName(client.getName());
-        client1.setPhoneNumber(client.getPhoneNumber());
+        client1.setPhoneNumber(client.getPhoneNumber());*/
 
-        return clientRepositoryOutPort.saveClient(client1);
+        return clientRepositoryOutPort.saveClient(client);
     }
 
     @Override
@@ -53,7 +54,8 @@ public class ClientUseCase implements ClientUseCaseInPort {
             throw new ClientException("The Id cannot be null");
         }
 
-        Client busqueda = clientRepositoryOutPort.findById(id).orElseThrow(() -> new RuntimeException() );
+        Client busqueda = clientRepositoryOutPort.findById(id)
+                .orElseThrow(() -> new ClientException("The client was not found") );
          return busqueda;
     }
 

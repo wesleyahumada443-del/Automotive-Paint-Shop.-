@@ -1,8 +1,9 @@
 package gm.Automotive.Paint.Shop.infraestructure.persistence.mapper;
 
 import gm.Automotive.Paint.Shop.domain.model.Client;
-import gm.Automotive.Paint.Shop.domain.model.Work;
-import gm.Automotive.Paint.Shop.infraestructure.entities.ClientEntity;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.request.ClientRequest;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.response.ClientResponse;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.entities.ClientEntity;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -26,5 +27,24 @@ public class ClientMapper {
         client1.setAddres(client.getAddres());
 
         return client1;
+    }
+
+    public Client toDomain(ClientRequest clientrequest){
+        return Client.builder()
+                .name(clientrequest.getName())
+                .addres(clientrequest.getAddres())
+                .phoneNumber(clientrequest.getPhoneNumber())
+                .build();
+    }
+
+    public ClientResponse toResponse(Client client){
+        ClientResponse clientResponse = new ClientResponse();
+
+        clientResponse.setId(client.getId());
+        clientResponse.setName(client.getName());
+        clientResponse.setPhoneNumber(client.getPhoneNumber());
+        clientResponse.setAddres(client.getAddres());
+
+        return clientResponse;
     }
 }

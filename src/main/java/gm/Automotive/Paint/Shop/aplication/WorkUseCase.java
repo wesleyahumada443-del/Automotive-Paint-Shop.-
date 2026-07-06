@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 
@@ -33,23 +32,26 @@ public class WorkUseCase  implements WorkUseCaseInPort {
     public Work createWork(Work work) {
 
         if(work == null){
-            throw new VehicleException("La descripcion del trabajo a realizar no pueder ser nula, por favor ingrese los datos correspondientes.");
+            throw new VehicleException("The description of the work to be done cannot be blank; please enter the corresponding information.");
         }
 
+/*
         var work1 = new Work();
 
         work1.setDate(work.getDate());
         work1.setDescription(work.getDescription());
         work1.setPrice(work.getPrice());
         work1.setIdVehicle(work.getIdVehicle());
+*/
 
-        return workRepositoryOutPort.saveWork(work1);
+        return workRepositoryOutPort.saveWork(work);
     }
 
     @Override
     public Work findWorkById(UUID id) {
         log.info("Looking for a job, please wait");
-        return workRepositoryOutPort.findById(id).orElseThrow(() -> new WorkException("Work not found")) ;
+        return workRepositoryOutPort
+                .findById(id).orElseThrow(() -> new WorkException("Work not found")) ;
     }
 
     @Override
@@ -67,4 +69,5 @@ public class WorkUseCase  implements WorkUseCaseInPort {
         log.info("The jobs are being listed, please wait.");
         return workRepositoryOutPort.listWorks();
     }
+
 }

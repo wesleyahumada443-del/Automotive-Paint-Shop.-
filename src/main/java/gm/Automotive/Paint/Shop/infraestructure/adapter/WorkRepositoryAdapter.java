@@ -3,7 +3,7 @@ package gm.Automotive.Paint.Shop.infraestructure.adapter;
 import gm.Automotive.Paint.Shop.domain.model.Work;
 import gm.Automotive.Paint.Shop.domain.ports.out.WorkRepositoryOutPort;
 import gm.Automotive.Paint.Shop.infraestructure.persistence.mapper.WorkMapper;
-import gm.Automotive.Paint.Shop.infraestructure.persistence.repository.WorkRepositoryJpa;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.repository.WorkRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,11 +14,11 @@ import java.util.UUID;
 public class WorkRepositoryAdapter implements WorkRepositoryOutPort {
 
 
-    private final WorkRepositoryJpa workRepositoryJpa;
+    private final WorkRepository workRepositoryJpa; // todo quitar jpa
     private final WorkMapper workMapper;
 
 
-    public WorkRepositoryAdapter(WorkRepositoryJpa workRepositoryJpa,WorkMapper workMapper ) {
+    public WorkRepositoryAdapter(WorkRepository workRepositoryJpa, WorkMapper workMapper ) {
         this.workRepositoryJpa = workRepositoryJpa;
         this.workMapper = workMapper;
 
@@ -33,7 +33,8 @@ public class WorkRepositoryAdapter implements WorkRepositoryOutPort {
                 .toList();
     }
 
-    @Override
+
+   // @Override
     public Work saveWork(Work work) {
         var workEntity = workRepositoryJpa.save(workMapper.toEntity(work)
         );

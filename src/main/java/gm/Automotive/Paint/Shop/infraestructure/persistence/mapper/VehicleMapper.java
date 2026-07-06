@@ -2,10 +2,11 @@ package gm.Automotive.Paint.Shop.infraestructure.persistence.mapper;
 
 import gm.Automotive.Paint.Shop.domain.model.Vehicle;
 import gm.Automotive.Paint.Shop.domain.model.Work;
-import gm.Automotive.Paint.Shop.infraestructure.entities.ClientEntity;
-import gm.Automotive.Paint.Shop.infraestructure.entities.VehicleEntity;
-import gm.Automotive.Paint.Shop.infraestructure.entities.WorkEntity;
-import lombok.RequiredArgsConstructor;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.request.VehicleRequest;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.response.VehicleResponse;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.entities.ClientEntity;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.entities.VehicleEntity;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.entities.WorkEntity;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -44,6 +45,27 @@ public class VehicleMapper {
         }
 
         return vehicleEntity;
+    }
+
+
+    public Vehicle toDomain(VehicleRequest vehicleRequest){
+        return  Vehicle.builder()
+                        .model(vehicleRequest.getModel())
+                        .carPlate(vehicleRequest.getCarPlate())
+                        .color(vehicleRequest.getColor())
+                        .id(vehicleRequest.getId())
+                        .build();
+    }
+
+    public VehicleResponse toResponse(Vehicle vehicle){
+        VehicleResponse vehicleResponse = new VehicleResponse();
+
+        vehicleResponse.setIdVehicle(vehicle.getId());
+        vehicleResponse.setModel(vehicle.getModel());
+        vehicleResponse.setColor(vehicle.getColor());
+        vehicleResponse.setCarPlate(vehicle.getCarPlate());
+
+        return vehicleResponse;
     }
 
     private Work toDomain (WorkEntity workEntity){

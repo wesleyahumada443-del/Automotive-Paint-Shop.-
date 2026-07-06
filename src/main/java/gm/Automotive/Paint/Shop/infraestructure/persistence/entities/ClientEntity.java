@@ -1,4 +1,4 @@
-package gm.Automotive.Paint.Shop.infraestructure.entities;
+package gm.Automotive.Paint.Shop.infraestructure.persistence.entities;
 
 
 import jakarta.persistence.*;

@@ -1,6 +1,7 @@
 package gm.Automotive.Paint.Shop.domain.ports.out;
 
 import gm.Automotive.Paint.Shop.domain.model.Client;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.request.ClientRequest;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

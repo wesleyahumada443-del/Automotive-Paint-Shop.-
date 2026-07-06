@@ -4,9 +4,10 @@ import gm.Automotive.Paint.Shop.domain.exceptions.VehicleException;
 import gm.Automotive.Paint.Shop.domain.model.Vehicle;
 import gm.Automotive.Paint.Shop.domain.ports.in.VehicleUseCaseInPort;
 import gm.Automotive.Paint.Shop.domain.ports.out.VehicleRepositoryOutPort;
+import gm.Automotive.Paint.Shop.infraestructure.persistence.dto.request.VehicleRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.UUID;
@@ -17,7 +18,7 @@ import java.util.UUID;
  * @author Wesley Ahumada
  */
 
-@Service
+@Component
 @RequiredArgsConstructor
 @Log4j2
 
@@ -37,7 +38,7 @@ public class VehicleUseCase  implements VehicleUseCaseInPort {
             throw new VehicleException("The vehicle model must be specified.");
         }
 
-        if (vehicle.getCarPlate() == null || vehicle.getCarPlate().isBlank()) {
+        if (vehicle.getCarPlate() == null || vehicle.getCarPlate().isBlank()) {  //todo validar formatro de la placa crea metodo
             throw new VehicleException("The vehicle license plate must be specified.");
         }
 
@@ -55,17 +56,27 @@ public class VehicleUseCase  implements VehicleUseCaseInPort {
             throw new VehicleException("The color of the vehicle must be specified.");
         }
 
-        vehicle.setCarPlate(carPlate);
+        /*vehicle.setCarPlate(carPlate);
 
         var ve = new Vehicle();
 
         ve.setColor(vehicle.getColor());
         ve.setCarPlate(carPlate);
         ve.setModel(vehicle.getModel());
-        ve.setIdClient(vehicle.getIdClient());
+        ve.setIdClient(vehicle.getIdClient());*/
+
+
+        Vehicle vehiclet = new Vehicle();
+        vehiclet.setColor(vehicle.getColor());
+        vehiclet.setModel(vehicle.getModel());
+        vehiclet.setCarPlate(vehicle.getCarPlate());
+
+        if(vehicleRepositoryOutPort.existByCarPlate(vehicle.getCarPlate())){
+            throw new VehicleException("The vehicle already exist");
+        }
 
         log.info("Creating vehicle with plate {}", carPlate);
-        return vehicleRepositoryOutPort.saveVehicle(ve);
+        return vehicleRepositoryOutPort.saveVehicle(vehiclet);
     }
 
     @Override
@@ -77,7 +88,6 @@ public class VehicleUseCase  implements VehicleUseCaseInPort {
         vehicleRepositoryOutPort.deleteVehicle(id);
 
     }
-    
     @Override
     public Vehicle findVehicle(UUID id) {
 

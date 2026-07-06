@@ -9,7 +9,6 @@ import java.util.UUID;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-
 public class Vehicle {
 
     private UUID id;
@@ -19,5 +18,4 @@ public class Vehicle {
 
     private UUID idClient;
     private List <Work> work;
-
 }
